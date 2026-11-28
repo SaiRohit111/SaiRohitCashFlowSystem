@@ -50,32 +50,7 @@
                 const png512 = drawPng(512);
                 const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
                 if (appleIcon) appleIcon.href = png512;
-
-                const manifestLink = document.querySelector('link[rel="manifest"]');
-                if (manifestLink && window.location.protocol !== 'file:') {
-                    const dynamicManifest = {
-                        id: './',
-                        name: 'SaiRohit Cash Flow System',
-                        short_name: 'SaiRohit CashFlow',
-                        description: 'SaiRohit Cash Flow System — Track monthly income, expenses, savings rate, and financial goals offline.',
-                        dir: 'ltr',
-                        lang: 'en',
-                        start_url: './',
-                        scope: './',
-                        display: 'standalone',
-                        display_override: ['standalone', 'window-controls-overlay'],
-                        background_color: '#f8fafc',
-                        theme_color: '#4f46e5',
-                        orientation: 'portrait-primary',
-                        categories: ['finance', 'productivity', 'utilities'],
-                        icons: [
-                            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' },
-                            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-                        ]
-                    };
-                    const blob = new Blob([JSON.stringify(dynamicManifest)], { type: 'application/manifest+json' });
-                    manifestLink.href = URL.createObjectURL(blob);
-                }
+                window.__sairohitPwaIcon512 = png512;
             } catch (e) {
                 console.warn('Dynamic PNG icon generation skipped:', e);
             }
